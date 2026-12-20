@@ -14,6 +14,7 @@
     "check:syntax": "node tools/check-syntax.mjs",
     "check:docs": "node tools/check-docs.mjs",
     "verify": "npm run version:check && npm run check:syntax && npm run check:docs && npm run check",
+    "test:smoke": "node tests/smoke.mjs",
     "version:sync": "node tools/sync-version.mjs",
     "version:check": "node tools/sync-version.mjs --check",
     "postversion": "node tools/sync-version.mjs",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
-    "@capacitor/cli": "^9.1.1"
+    "@capacitor/cli": "^9.1.1",
+    "playwright": "^1.66.1"
   }
 }

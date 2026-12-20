@@ -48,6 +48,18 @@ npm.cmd run verify
 3. `npm run check:docs`：Markdown 相对链接有效、无本机绝对路径与残留占位符。
 4. `npm run check`：数据、算法与 PWA 资产自检。
 
+### 浏览器冒烟测试
+
+```powershell
+npx playwright install chromium   # 首次需要下载浏览器
+npm.cmd run test:smoke
+```
+
+`tests/smoke.mjs` 用 Playwright 启动本地静态服务器与无头 Chromium，覆盖首页、
+按需加载的 Tab 切换、生活容器、深链接、搜索公式、快速连点竞态与 Service Worker
+断网启动，并断言全程没有控制台错误。该测试依赖开发依赖 `playwright`，不进入
+`npm run verify`；CI 的 `smoke` 任务会单独运行它。
+
 ## 4. 构建 Android APK
 
 ```powershell

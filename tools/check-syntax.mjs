@@ -2,7 +2,7 @@
 /* ============================================================
  * check-syntax.mjs — 静态语法与 JSON 门禁
  * ------------------------------------------------------------
- * 对 app/js、tools、sw.js 执行 node --check，
+ * 对 app/js、tools、tests、sw.js 执行 node --check，
  * 并解析项目内的 JSON / Web App Manifest。
  * ============================================================ */
 
@@ -12,7 +12,7 @@ import { dirname, extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const JS_DIRS = ['app/js', 'tools'];
+const JS_DIRS = ['app/js', 'tools', 'tests'];
 const JS_FILES = ['app/sw.js'];
 const JSON_FILES = [
   'package.json',

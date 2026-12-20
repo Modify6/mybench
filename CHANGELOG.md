@@ -6,7 +6,20 @@
 
 ## [Unreleased]
 
-暂无待发布变更。
+### Added
+- 新增 `tests/smoke.mjs` 与 `npm run test:smoke`：用 Playwright 无头 Chromium
+  验证首页、按需加载的 Tab 切换、生活容器、贷款深链接、搜索公式、快速连点
+  竞态与 Service Worker 断网启动，并断言全程无控制台错误。
+- 将 README 中各工具的长篇说明拆到 `docs/tools/`（10 篇 + 索引），README
+  保留总览、快速开始、工具表、目录结构、质量门禁与免责；`docs/README.md`
+  增加工具索引入口。
+
+### Changed
+- three.js 三件套（约 690 KB）移出 Service Worker `CORE` 预缓存，首次打开
+  坐标 3D 时走运行时缓存；离线且未缓存时回退 SVG 示意图（APK 内置资源不受影响）。
+- CI `verify.yml` 新增 `smoke` 任务（安装 Chromium 后运行冒烟测试）与
+  `android` 任务（JDK 21 + Android 37，`cap sync` 后构建 debug APK 并上传产物）。
+- `check-syntax.mjs` 的语法扫描范围加入 `tests/`；新增开发依赖 `playwright`。
 
 ## [1.36.2] - 2026-12-21
 

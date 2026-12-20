@@ -46,6 +46,9 @@ MyBench 是一个移动优先的离线工具集，核心约束：
 ## 4. 离线模型
 
 - Service Worker 在安装阶段缓存 `CORE` 清单中的全部静态资源。
+- `vendor/` 下的 three.js 三件套（约 690 KB）不在 `CORE` 清单中：首次打开
+  坐标 3D 时经运行时缓存写入，离线且未缓存时回退 SVG 示意图；APK 因内置
+  全部前端文件，不受此限制。
 - 缓存名称为 `mybench-vX.Y.Z`；激活时删除旧版本缓存。
 - 版本号由 `package.json` 单一来源生成，`npm run version:sync` 负责写入
   `app/sw.js`。
@@ -70,3 +73,6 @@ MyBench 是一个移动优先的离线工具集，核心约束：
 - `tools/check-docs.mjs` 校验 Markdown 相对链接、绝对路径与残留占位符。
 - 自检末尾会比对 `README.md` 标注的“N 项自检”与实测通过数，不一致即失败。
 - 三个门禁由 `npm run verify` 串联，本地与 CI 使用同一命令。
+- `tests/smoke.mjs` 使用 Playwright 无头 Chromium 做端到端冒烟，独立命令
+  `npm run test:smoke`，CI 以 `smoke` 任务运行；`android` 任务在 Linux
+  构建 debug APK，不依赖正式签名密钥。

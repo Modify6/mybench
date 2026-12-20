@@ -42,9 +42,8 @@ const CORE = [
   './js/views/home.js',
   './js/views/life.js',
   './js/views/enu3d.js',
-  './vendor/three.module.min.js',
-  './vendor/OrbitControls.js',
-  './vendor/CSS2DRenderer.js',
+  /* vendor/ 下的 three.js 三件套（约 690 KB）不预缓存：
+     首次打开坐标 3D 时再联网取并写入运行时缓存，离线且未缓存时回退 SVG 示意图。 */
   './icons/icon.svg',
   './icons/icon-180.png',
   './icons/icon-192.png',
