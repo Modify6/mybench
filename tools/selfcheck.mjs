@@ -1156,7 +1156,7 @@ if (typeof globalThis.window === 'undefined') {
 
   const tabs = ['home', 'currency', 'units', 'science', 'dev', 'life'];
   const shortcuts = Array.isArray(manifest.shortcuts) ? manifest.shortcuts : [];
-  ok('PWA：八个快捷方式齐全', shortcuts.length === 8);
+  ok('PWA：四个常用快捷方式齐全', shortcuts.length === 4);
   ok(
     'PWA：快捷方式指向有效 hash 路由',
     shortcuts.every((s) => tabs.some((t) => String(s.url || '').includes(`#/${t}`))),

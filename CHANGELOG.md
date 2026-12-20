@@ -9,6 +9,13 @@
 ### Changed
 - `android/capacitor.settings.gradle` 与 `android/app/capacitor.build.gradle`
   改为忽略并由 `cap sync` 生成，避免每次构建后工作区出现生成差异。
+- PWA 快捷方式精简为首页、汇率、单位、科学四个常用入口，避免超出台式
+  Android 长按菜单的展示数量；manifest 描述补上投资账本。
+- `tools/build-apk.ps1` 出包前先执行 `npm run verify`，构建成功后自动清理
+  `dist/` 中其它版本的 APK 与 `.sha256`。
+- `android/gradle.properties` 启用 Gradle 构建缓存与并行执行。
+- CI `verify.yml` 增加最小只读权限、10 分钟超时、同分支旧运行自动取消与
+  手动触发；`docs/RELEASING.md` 的产物命名示例改为通用 `X.Y.Z`。
 
 ## [1.36.1] - 2026-12-21
 

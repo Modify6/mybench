@@ -66,7 +66,6 @@ Android `versionCode = MAJOR * 1000000 + MINOR * 1000 + PATCH`。
 
 ```text
 MyBench-X.Y.Z-android.apk
-MyBench-1.36.0-android.apk
 MyBench-X.Y.Z-android-debug.apk
 ```
 
@@ -91,7 +90,7 @@ MyBench-X.Y.Z-android-debug.apk
 - [ ] `npm run android:apk` 构建成功，产物与 `.sha256` 已生成
 - [ ] `apksigner verify --print-certs` 显示 `CN=MyBench`，证书指纹与本文一致（构建脚本已自动校验，可复核）
 - [ ] `zipalign -c 4` 返回 0（构建脚本已自动校验，可复核）
-- [ ] `dist/` 只保留当前版本的 APK、`.sha256` 与 `README.md`
+- [ ] `dist/` 只保留当前版本的 APK、`.sha256` 与 `README.md`（构建脚本自动清理旧产物）
 - [ ] 测试数据已清理，应用回到默认空状态
 - [ ] keystore 与 `keystore.properties` 已在离线介质备份，并能成功恢复
 

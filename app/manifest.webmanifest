@@ -1,7 +1,7 @@
 {
   "name": "MyBench · 万物工作台",
   "short_name": "MyBench",
-  "description": "首页总览全部离线工具：汇率、单位、科学、开发、测量、折扣、贷款、日期与坐标，每一步换算都有依据。",
+  "description": "首页总览全部离线工具：汇率、单位、科学、开发、测量、折扣、贷款、日期、坐标与投资账本，每一步换算都有依据。",
   "lang": "zh-CN",
   "id": "./index.html",
   "start_url": "./index.html",
@@ -68,34 +68,6 @@
       "short_name": "科学",
       "description": "绘图 / 公式代入 / 量纲",
       "url": "./index.html#/science",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "开发工具",
-      "short_name": "开发",
-      "description": "进制 / JSON / 编码 / 哈希 / 正则 / 时间戳 / UUID",
-      "url": "./index.html#/dev",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "折扣计算",
-      "short_name": "折扣",
-      "description": "打折 / 满减 / 凑单 / 方案对比",
-      "url": "./index.html#/life?tool=discount",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "贷款计算",
-      "short_name": "贷款",
-      "description": "月供 / 等额本息 / 等额本金 / 反推可贷",
-      "url": "./index.html#/life?tool=loan",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "坐标转换",
-      "short_name": "坐标",
-      "description": "大地坐标 / ECEF / 东北天 / 度分秒",
-      "url": "./index.html#/life?tool=coords",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]

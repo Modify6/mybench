@@ -57,6 +57,11 @@ Push-Location $root
 try {
   & node tools\sync-version.mjs
   if ($LASTEXITCODE -ne 0) { throw 'version sync failed' }
+
+  # 出包前先过质量门禁（版本 / 语法 / 文档 / 389 项自检）
+  Write-Host 'Running quality gate: npm run verify'
+  & npm.cmd run verify
+  if ($LASTEXITCODE -ne 0) { throw 'npm run verify failed' }
 } finally {
   Pop-Location
 }
@@ -111,6 +116,13 @@ try {
   & $zipalign -c 4 $out
   if ($LASTEXITCODE -ne 0) { throw 'zipalign -c 4 failed' }
   Write-Host "Verified: apksigner OK, zipalign OK (build-tools $($bt.Name))"
+
+  # dist/ 只保留当前版本的 APK、校验值与 README
+  $keep = @($out, ($out + '.sha256'))
+  Get-ChildItem $dist -File |
+    Where-Object { $_.Name -match '^MyBench-.*-android(-debug)?\.apk(\.sha256)?$' -and $keep -notcontains $_.FullName } |
+    Remove-Item -Force
+  Write-Host 'Cleaned older APK artifacts in dist/'
 } finally {
   Pop-Location
 }
