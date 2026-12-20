@@ -16,10 +16,20 @@
 - `docs/RUNNING.md` 修正 APK 构建说明（默认 `assembleRelease`，
   `android:apk:debug` 才执行 `assembleDebug`）；`docs/RELEASING.md` 注明
   签名与对齐校验已由构建脚本自动执行。
+- 视图改为按需加载：`app/js/main.js` 动态 `import()` 各视图，首页只加载
+  `views/home.js`，快速连续切换时丢弃过期加载结果；Service Worker 清单
+  同步加入 `data/formulas.js`。
+- 公式定义从 `views/science.js` 抽到 `app/js/data/formulas.js`，科学视图与
+  `ui/search.js` 共用，修正 `ui/` 反向导入视图的分层问题。
+- README 的 APK 产物示例改为通用名 `MyBench-X.Y.Z-android.apk`，目录树与
+  `docs/ARCHITECTURE.md` 补充公式数据模块、按需加载与自检数量校验说明。
 
 ### Fixed
 - `app/sw.js` 预缓存失败时不再静默 `skipWaiting`：记录错误并让安装失败，
   保留当前版本继续离线可用，避免激活不完整的新缓存。
+- 禁止双击缩放的 `touchend` 拦截改为跳过按钮、输入框、下拉与可编辑元素，
+  避免快速连点交互控件时丢失输入。
+- 自检末尾比对 `README.md` 标注的自检项数与实测通过数，不一致时门禁失败。
 
 ## [1.36.0] - 2026-12-11
 

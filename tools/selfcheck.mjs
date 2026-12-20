@@ -953,7 +953,7 @@ if (typeof globalThis.window === 'undefined') {
   const { RATES } = await load('js/data/currencies.js');
   const { CATEGORIES } = await load('js/data/units.js');
   const { DEV_TOOLS } = await load('js/data/dev.js');
-  const { FORMULAS } = await load('js/views/science.js');
+  const { FORMULAS } = await load('js/data/formulas.js');
 
   const idx = buildSearchIndex();
   const keys = new Set(idx.map((i) => i.key));
@@ -1195,6 +1195,15 @@ if (typeof globalThis.window === 'undefined') {
     if (!info?.isFile()) failures.push(`PWA：文件缺失 ${p}`);
   }
   pass++;
+}
+
+/* ---------------- README 自检数量与实测一致 ---------------- */
+{
+  const readme = await readFile(join(ROOT, 'README.md'), 'utf8');
+  const claimed = /(\d+)\s*项自检/.exec(readme)?.[1];
+  if (String(pass) !== claimed) {
+    failures.push(`README 自检数量与实测不一致：README ${claimed ?? '未声明'}，实际 ${pass}`);
+  }
 }
 
 /* ---------------- 汇总 ---------------- */

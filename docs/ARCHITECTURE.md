@@ -17,7 +17,7 @@ MyBench 是一个移动优先的离线工具集，核心约束：
 | 路由 | `app/js/main.js`、`app/js/routes.js` | Tab 外壳；纯函数 hash 解析、旧链接折叠与规范链接生成 |
 | 视图 | `app/js/views/` | 输入、状态、结果渲染；只调用数据层，不反向依赖 |
 | 通用 UI | `app/js/ui/` | 卡片、底部面板、全局搜索等复用组件 |
-| 数据与算法 | `app/js/data/` | 纯函数：汇率、单位、投资、折扣、贷款、日期、坐标 |
+| 数据与算法 | `app/js/data/` | 纯函数：汇率、单位、公式、投资、折扣、贷款、日期、坐标 |
 | 基础设施 | `app/js/util.js`、`app/js/expr.js`、`app/js/icons.js` | DOM、格式化、存储、表达式解析、内联图标 |
 | 离线 | `app/sw.js` | cache-first 缓存、版本切换、离线回退 |
 | 原生壳 | `android/` | Capacitor WebView 容器，不承载业务逻辑 |
@@ -25,6 +25,11 @@ MyBench 是一个移动优先的离线工具集，核心约束：
 
 依赖方向固定为 `views → ui / data → util`。`data/` 不导入 `views/`，
 因此可以在 Node 自检中直接加载并验证。
+
+`main.js` 按 Tab 动态 `import()` 视图：首页只加载 `views/home.js`，其余视图在
+首次切换到对应 Tab 时再取并经 Service Worker 缓存；快速连续切换时以递增的
+导航令牌丢弃过期加载结果，避免旧视图覆盖新视图。公式定义放在
+`data/formulas.js`，由科学视图与 `ui/search.js` 共用。
 
 ## 3. 状态与路由
 
@@ -63,4 +68,5 @@ MyBench 是一个移动优先的离线工具集，核心约束：
   再平衡、CSV、坐标、搜索索引、PWA 资产与版本一致性。
 - `tools/check-syntax.mjs` 对全部 JS / MJS 执行 `node --check`，并解析 JSON。
 - `tools/check-docs.mjs` 校验 Markdown 相对链接、绝对路径与残留占位符。
+- 自检末尾会比对 `README.md` 标注的“N 项自检”与实测通过数，不一致即失败。
 - 三个门禁由 `npm run verify` 串联，本地与 CI 使用同一命令。

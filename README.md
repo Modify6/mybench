@@ -98,7 +98,7 @@ npm.cmd run android:apk
 构建完成后得到：
 
 ```text
-dist/MyBench-1.36.0-android.apk
+dist/MyBench-X.Y.Z-android.apk
 ```
 
 传到手机后允许「安装未知来源应用」即可安装。默认产物使用项目自己的
@@ -499,7 +499,7 @@ MyTools/
 │       ├── util.js          DOM / 数字格式化 / 动画 / 存储
 │       ├── expr.js          表达式解析器（绘图与求值）
 │       ├── icons.js         内联 SVG 图标
-│       ├── data/            汇率 / 手续费 / 单位 / 开发 / 投资 / 折扣 / 贷款 / 日期 / 坐标数据
+│       ├── data/            汇率 / 手续费 / 单位 / 公式 / 开发 / 投资 / 折扣 / 贷款 / 日期 / 坐标数据
 │       ├── ui/              通用组件（卡片、底部选择面板、全局搜索）
 │       └── views/           10 个工具视图 + 首页 / 生活容器
 ├── tools/

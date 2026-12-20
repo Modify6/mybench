@@ -7,24 +7,17 @@ import { svgIcon, brandSvg } from './icons.js';
 import { openSearch } from './ui/search.js';
 import { recordRecentTool } from './data/tools.js';
 import { parseRoute, routeHash } from './routes.js';
-import * as homeView from './views/home.js';
-import * as currencyView from './views/currency.js';
-import * as unitsView from './views/units.js';
-import * as measureView from './views/measure.js';
-import * as scienceView from './views/science.js';
-import * as investView from './views/invest.js';
-import * as devView from './views/dev.js';
-import * as lifeView from './views/life.js';
 
+/* 视图按需加载：首屏只下载首页视图，其余在首次切换时再取（Service Worker 已缓存）。 */
 const TABS = [
-  { id: 'home', label: '首页', icon: 'home', view: homeView, title: '全部工具' },
-  { id: 'currency', label: '汇率', icon: 'currency', view: currencyView, title: '汇率换算' },
-  { id: 'units', label: '单位', icon: 'units', view: unitsView, title: '单位换算' },
-  { id: 'science', label: '科学', icon: 'science', view: scienceView, title: '科学计算' },
-  { id: 'dev', label: '开发', icon: 'dev', view: devView, title: '开发工具' },
-  { id: 'life', label: '生活', icon: 'life', view: lifeView, title: '生活工具' },
-  { id: 'measure', label: '测量', icon: 'measure', view: measureView, title: '测量工具', hidden: true, owner: 'home' },
-  { id: 'invest', label: '投资', icon: 'invest', view: investView, title: '投资账本', hidden: true, owner: 'home' },
+  { id: 'home', label: '首页', icon: 'home', load: () => import('./views/home.js'), title: '全部工具' },
+  { id: 'currency', label: '汇率', icon: 'currency', load: () => import('./views/currency.js'), title: '汇率换算' },
+  { id: 'units', label: '单位', icon: 'units', load: () => import('./views/units.js'), title: '单位换算' },
+  { id: 'science', label: '科学', icon: 'science', load: () => import('./views/science.js'), title: '科学计算' },
+  { id: 'dev', label: '开发', icon: 'dev', load: () => import('./views/dev.js'), title: '开发工具' },
+  { id: 'life', label: '生活', icon: 'life', load: () => import('./views/life.js'), title: '生活工具' },
+  { id: 'measure', label: '测量', icon: 'measure', load: () => import('./views/measure.js'), title: '测量工具', hidden: true, owner: 'home' },
+  { id: 'invest', label: '投资', icon: 'invest', load: () => import('./views/invest.js'), title: '投资账本', hidden: true, owner: 'home' },
 ];
 
 const TAB_IDS = new Set(TABS.map((t) => t.id));
@@ -34,6 +27,7 @@ const tabbarEl = $('#tabbar');
 
 let currentId = null;
 let cleanup = null;
+let navToken = 0;
 
 function buildTabs() {
   tabbarEl.replaceChildren(
@@ -61,7 +55,14 @@ function markActive() {
   }
 }
 
-function navigate(id, { push = true, animate = true, params = {} } = {}) {
+function showRenderError(err) {
+  console.error(err);
+  viewEl.append(
+    h('div', { class: 'card' }, h('div', { class: 'card-title' }, '渲染失败'), h('p', { class: 'hint mt-12', text: String(err?.message || err) })),
+  );
+}
+
+async function navigate(id, { push = true, animate = true, params = {} } = {}) {
   const tab = TABS.find((t) => t.id === id) || TABS[0];
   const keys = Object.keys(params);
   const hasParams = keys.length > 0;
@@ -80,6 +81,7 @@ function navigate(id, { push = true, animate = true, params = {} } = {}) {
   }
   cleanup = null;
   currentId = tab.id;
+  const token = ++navToken;
 
   viewEl.innerHTML = '';
   if (animate) {
@@ -88,13 +90,22 @@ function navigate(id, { push = true, animate = true, params = {} } = {}) {
     viewEl.classList.add('view-enter');
   }
 
+  let view = null;
   try {
-    cleanup = tab.view.render(viewEl, params) || null;
+    view = await tab.load();
   } catch (err) {
-    console.error(err);
-    viewEl.append(
-      h('div', { class: 'card' }, h('div', { class: 'card-title' }, '渲染失败'), h('p', { class: 'hint mt-12', text: String(err.message || err) })),
-    );
+    if (token !== navToken) return;
+    showRenderError(err);
+  }
+  /* 加载期间用户已切到其它页面：丢弃这次结果，避免旧视图覆盖新视图 */
+  if (token !== navToken) return;
+
+  if (view) {
+    try {
+      cleanup = view.render(viewEl, params) || null;
+    } catch (err) {
+      showRenderError(err);
+    }
   }
 
   markActive();
@@ -205,13 +216,17 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   });
 }
 
-/* 防止双击缩放（部分安卓浏览器） */
+/* 防止双击缩放（部分安卓浏览器）；按钮、输入框等交互元素不拦截，避免连点丢输入 */
 let lastTouch = 0;
+function isInteractiveTarget(target) {
+  return target instanceof Element
+    && Boolean(target.closest('a, button, input, textarea, select, label, summary, [role="button"], [contenteditable="true"]'));
+}
 document.addEventListener(
   'touchend',
   (e) => {
     const now = Date.now();
-    if (now - lastTouch < 300) e.preventDefault();
+    if (now - lastTouch < 300 && !isInteractiveTarget(e.target)) e.preventDefault();
     lastTouch = now;
   },
   { passive: false },

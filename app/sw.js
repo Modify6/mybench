@@ -27,6 +27,7 @@ const CORE = [
   './js/data/units.js',
   './js/data/tools.js',
   './js/data/dev.js',
+  './js/data/formulas.js',
   './js/data/invest.js',
   './js/views/currency.js',
   './js/views/units.js',

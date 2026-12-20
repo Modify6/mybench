@@ -12,7 +12,7 @@ import { RATES, META } from '../data/currencies.js';
 import { CATEGORIES } from '../data/units.js';
 import { DEV_TOOLS } from '../data/dev.js';
 import { TOOLS as TOOL_REGISTRY } from '../data/tools.js';
-import { FORMULAS } from '../views/science.js';
+import { FORMULAS } from '../data/formulas.js';
 
 const RECENT_KEY = 'search.recent';
 const MAX_RECENT = 6;
