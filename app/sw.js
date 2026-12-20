@@ -2,7 +2,7 @@
  * sw.js — 离线缓存（cache-first，网络不可用时回退）
  * ============================================================ */
 
-const VERSION = 'mybench-v1.36.0';
+const VERSION = 'mybench-v1.36.1';
 const CORE = [
   './',
   './index.html',
