@@ -72,12 +72,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
-      - name: Set up Android command-line tools
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android platform 37 and build-tools
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0"
-
       - name: Sync Capacitor web assets
         run: npx cap sync android
 
