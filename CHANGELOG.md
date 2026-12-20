@@ -6,7 +6,9 @@
 
 ## [Unreleased]
 
-暂无待发布变更。
+### Changed
+- `android/capacitor.settings.gradle` 与 `android/app/capacitor.build.gradle`
+  改为忽略并由 `cap sync` 生成，避免每次构建后工作区出现生成差异。
 
 ## [1.36.1] - 2026-12-21
 
