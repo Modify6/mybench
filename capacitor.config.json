@@ -1,0 +1,11 @@
+{
+  "appId": "com.mybench.app",
+  "appName": "MyBench",
+  "webDir": "app",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#05070d"
+  }
+}

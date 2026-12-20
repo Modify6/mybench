@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1424"/>
+      <stop offset="1" stop-color="#04060c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="35%" r="60%">
+      <stop offset="0" stop-color="#4b74ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#4b74ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4ee0ff"/>
+      <stop offset=".5" stop-color="#8f7bff"/>
+      <stop offset="1" stop-color="#ff6ec7"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#halo)"/>
+  <path d="M256 118 L396 374 H116 Z" fill="rgba(140,170,255,.07)" stroke="url(#prism)" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M58 266 H232" stroke="#d7e4ff" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+  <path d="M272 276 L444 188" stroke="#4ee0ff" stroke-width="11" stroke-linecap="round"/>
+  <path d="M272 290 L444 290" stroke="#8f7bff" stroke-width="11" stroke-linecap="round"/>
+  <path d="M272 304 L444 392" stroke="#ff6ec7" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="256" cy="284" r="9" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "name": "mybench",
+  "version": "1.36.0",
+  "private": true,
+  "type": "module",
+  "description": "MyBench · 万物工作台：可解释的汇率 / 单位 / 测量 / 科学计算 / 投资账本 / 折扣 / 贷款 / 日期 / 坐标工具",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs 23888",
+    "serve": "node tools/serve.mjs 23888",
+    "check": "node tools/selfcheck.mjs",
+    "check:syntax": "node tools/check-syntax.mjs",
+    "check:docs": "node tools/check-docs.mjs",
+    "verify": "npm run version:check && npm run check:syntax && npm run check:docs && npm run check",
+    "version:sync": "node tools/sync-version.mjs",
+    "version:check": "node tools/sync-version.mjs --check",
+    "postversion": "node tools/sync-version.mjs",
+    "icons": "powershell -ExecutionPolicy Bypass -File tools/make-icons.ps1",
+    "android:sync": "cap sync android",
+    "android:apk": "powershell -ExecutionPolicy Bypass -File tools/build-apk.ps1",
+    "android:apk:debug": "powershell -ExecutionPolicy Bypass -File tools/build-apk.ps1 -Variant debug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  }
+}
