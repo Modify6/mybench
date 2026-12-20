@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+暂无待发布变更。
+
+## [1.36.3] - 2026-12-21
+
 ### Added
 - 新增 `tests/smoke.mjs` 与 `npm run test:smoke`：用 Playwright 无头 Chromium
   验证首页、按需加载的 Tab 切换、生活容器、贷款深链接、搜索公式、快速连点
