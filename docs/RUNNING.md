@@ -59,8 +59,11 @@ npm.cmd run android:apk
 
 - 从 `package.json` 同步版本到 Service Worker 与 Android Gradle；
 - 复制 `app/` 到 Android 工程；
-- 执行 Gradle `assembleDebug`；
-- 输出到 `dist/MyBench-X.Y.Z-android.apk`，并生成 `.sha256`。
+- 执行 Gradle `assembleRelease`（默认正式签名）；`npm run android:apk:debug`
+  改为执行 `assembleDebug`，产物名带 `-debug`；
+- 输出到 `dist/MyBench-X.Y.Z-android.apk`，并生成 `.sha256`；
+- 调用当前 build-tools 的 `apksigner verify` 与 `zipalign -c 4` 校验签名与
+  4 字节对齐，release 包要求证书为 `CN=MyBench`，校验失败时脚本报错退出。
 
 安装：
 

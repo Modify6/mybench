@@ -20,7 +20,6 @@ function Find-Java {
   $candidates = @()
   if ($env:JAVA_HOME) { $candidates += (Join-Path $env:JAVA_HOME 'bin\java.exe') }
   $patterns = @(
-    "$env:LOCALAPPDATA\Temp\opencode\jdk21\*\bin\java.exe",
     "C:\Program Files\Microsoft\jdk-21*\bin\java.exe",
     "C:\Program Files\Java\jdk-21*\bin\java.exe",
     "C:\Program Files\Eclipse Adoptium\jdk-21*\bin\java.exe"
@@ -95,6 +94,23 @@ try {
   Set-Content -Path ($out + '.sha256') -Value ("{0}  {1}" -f $hash, (Split-Path $out -Leaf)) -Encoding ASCII
   Write-Host "APK: $out ($Variant)"
   Write-Host "SHA256: $hash"
+
+  # 构建后校验：签名与 4 字节对齐
+  $btRoot = Join-Path $sdk 'build-tools'
+  $bt = if (Test-Path $btRoot) { Get-ChildItem $btRoot -Directory | Sort-Object Name -Descending | Select-Object -First 1 } else { $null }
+  if (-not $bt) { throw "Android build-tools not found under $btRoot." }
+  $apksigner = Join-Path $bt.FullName 'apksigner.bat'
+  $zipalign = Join-Path $bt.FullName 'zipalign.exe'
+  if (-not (Test-Path $apksigner) -or -not (Test-Path $zipalign)) { throw "apksigner / zipalign missing in $($bt.FullName)." }
+
+  $certInfo = (& $apksigner verify --print-certs $out 2>&1 | Out-String)
+  if ($LASTEXITCODE -ne 0) { throw "apksigner verify failed:`n$certInfo" }
+  if ($Variant -eq 'release' -and $certInfo -notmatch 'CN=MyBench') {
+    throw "release APK is not signed with CN=MyBench:`n$certInfo"
+  }
+  & $zipalign -c 4 $out
+  if ($LASTEXITCODE -ne 0) { throw 'zipalign -c 4 failed' }
+  Write-Host "Verified: apksigner OK, zipalign OK (build-tools $($bt.Name))"
 } finally {
   Pop-Location
 }

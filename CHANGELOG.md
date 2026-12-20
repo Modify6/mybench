@@ -9,6 +9,17 @@
 ### Changed
 - 初始化本地 Git 仓库（`main` 分支），首次提交收录源码、文档与工程配置，
   并打上本地标签 `v1.36.0`；同步更新发布文档中的仓库状态说明。
+- `tools/build-apk.ps1` 移除本机临时 JDK 路径回退；构建结束后自动执行
+  `apksigner verify`（release 要求 `CN=MyBench`）与 `zipalign -c 4`。
+- 新增 `.gitattributes` 统一换行符：源码与文档 LF、批处理与 PowerShell CRLF、
+  图片与密钥等二进制不转换。
+- `docs/RUNNING.md` 修正 APK 构建说明（默认 `assembleRelease`，
+  `android:apk:debug` 才执行 `assembleDebug`）；`docs/RELEASING.md` 注明
+  签名与对齐校验已由构建脚本自动执行。
+
+### Fixed
+- `app/sw.js` 预缓存失败时不再静默 `skipWaiting`：记录错误并让安装失败，
+  保留当前版本继续离线可用，避免激活不完整的新缓存。
 
 ## [1.36.0] - 2026-12-11
 

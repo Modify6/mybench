@@ -57,7 +57,11 @@ self.addEventListener('install', (event) => {
       .open(VERSION)
       .then((cache) => cache.addAll(CORE))
       .then(() => self.skipWaiting())
-      .catch(() => self.skipWaiting()),
+      .catch((err) => {
+        // 预缓存不完整时不激活新版本：保留当前正在使用的旧版本，下次再安装。
+        console.error('[sw] 预缓存失败，保留当前版本', err);
+        throw err;
+      }),
   );
 });
 

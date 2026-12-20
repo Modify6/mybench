@@ -47,8 +47,9 @@ Android `versionCode = MAJOR * 1000000 + MINOR * 1000 + PATCH`。
    & "$($bt.FullName)\zipalign.exe" -c 4 "dist\MyBench-X.Y.Z-android.apk"
    ```
 
-   证书应为 `CN=MyBench`。从 debug 包切换过来时，旧包需要先卸载，
-   否则 Android 会以签名不一致拒绝覆盖安装。
+   证书应为 `CN=MyBench`。`tools/build-apk.ps1` 在构建末尾已自动执行这两项
+   校验（release 包校验 `CN=MyBench`），上面命令可用于独立复核。从 debug 包
+   切换过来时，旧包需要先卸载，否则 Android 会以签名不一致拒绝覆盖安装。
 
 8. 仓库启用 Git 后：提交、打 tag `vX.Y.Z`、发布说明引用对应版本段。
 
@@ -88,8 +89,8 @@ MyBench-X.Y.Z-android-debug.apk
 - [ ] 首页、生活容器、开发子工具的手动抽查通过，控制台无错误
 - [ ] `manifest` 的截图存在，首页截图排在第一位
 - [ ] `npm run android:apk` 构建成功，产物与 `.sha256` 已生成
-- [ ] `apksigner verify --print-certs` 显示 `CN=MyBench`，证书指纹与本文一致
-- [ ] `zipalign -c 4` 返回 0
+- [ ] `apksigner verify --print-certs` 显示 `CN=MyBench`，证书指纹与本文一致（构建脚本已自动校验，可复核）
+- [ ] `zipalign -c 4` 返回 0（构建脚本已自动校验，可复核）
 - [ ] `dist/` 只保留当前版本的 APK、`.sha256` 与 `README.md`
 - [ ] 测试数据已清理，应用回到默认空状态
 - [ ] keystore 与 `keystore.properties` 已在离线介质备份，并能成功恢复
