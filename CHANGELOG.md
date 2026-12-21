@@ -11,6 +11,11 @@
   本地运行环境表、使用说明（搜索 / 算式 / 深链接 / 数据隐私 / 可访问性）、
   APK 构建流程、质量门禁与 CI 任务表、版本发布、FAQ、贡献指南、致谢与
   英文摘要；保留工具一览与文档索引。
+- CI 的三个任务升级到 `actions/checkout@v7`、`actions/setup-node@v7`、
+  `actions/setup-java@v6` 与 `actions/upload-artifact@v7`，消除 Node 20
+  运行时弃用提示。
+- 新增 `.github/dependabot.yml`：每周检查 npm 依赖与 GitHub Actions 更新，
+  按 minor / patch 与 Actions 分组提交 PR。
 
 ## [1.36.3] - 2026-12-21
 

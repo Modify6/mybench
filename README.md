@@ -407,6 +407,10 @@ Pull Request 以及手动触发时运行三个任务：
 | `smoke` | 安装 Playwright Chromium 后执行 `npm run test:smoke` |
 | `android` | JDK 21 + Android SDK，`npx cap sync android` 后构建 debug APK 并上传产物 |
 
+工作流使用各 Action 的当前主版本；`Dependabot` 每周检查 npm 依赖与 GitHub Actions
+更新，并按组提交 PR，避免逐条升级噪声。新增或调整工作流后，推送一个小改动到
+`main` 即可在 Actions 页面确认三个任务仍然通过。
+
 ---
 
 ## 版本与发布
