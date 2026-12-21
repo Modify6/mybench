@@ -1,6 +1,6 @@
 {
   "name": "mybench",
-  "version": "1.36.3",
+  "version": "1.36.4",
   "private": true,
   "type": "module",
   "description": "MyBench · 万物工作台：可解释的汇率 / 单位 / 测量 / 科学计算 / 投资账本 / 折扣 / 贷款 / 日期 / 坐标工具",

@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+暂无待发布变更。
+
+## [1.36.4] - 2026-12-21
+
 ### Changed
 - 重写根目录 `README.md`：新增徽章、截图、目录、在线体验与部署、技术栈、
   本地运行环境表、使用说明（搜索 / 算式 / 深链接 / 数据隐私 / 可访问性）、
@@ -16,6 +20,9 @@
   运行时弃用提示。
 - 新增 `.github/dependabot.yml`：每周检查 npm 依赖与 GitHub Actions 更新，
   按 minor / patch 与 Actions 分组提交 PR。
+- 通过 Dependabot PR #1 将 `@capacitor/android` 与 `@capacitor/cli` 升级到
+  9.2.0（`@capacitor/core` 锁定 9.2.0），包含 Android WebView 销毁修复、
+  SystemBars 安全区取整与原生桥接安全修复；重新构建 release APK。
 
 ## [1.36.3] - 2026-12-21
 
