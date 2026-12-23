@@ -105,12 +105,18 @@
 
 ## 在线体验与部署
 
-仓库未维护官方托管实例，可任选一种方式运行或部署：
+官方在线体验：[https://modify6.github.io/mybench/](https://modify6.github.io/mybench/)
+
+每次推送到 `main`，[deploy-pages.yml](.github/workflows/deploy-pages.yml) 会把 `app/`
+目录发布到 GitHub Pages。首次使用需在仓库 `Settings → Pages → Source` 选择
+**GitHub Actions**；之后手机打开上面的 HTTPS 地址即可体验完整离线 PWA。
+
+也可以任选其他方式托管或离线使用：
 
 | 方式 | 说明 |
 | --- | --- |
 | 本地运行 | 见 [本地运行](#本地运行)，电脑与同一 Wi-Fi 下的手机都能访问 |
-| GitHub Pages | 把 `app/` 目录内容发布到 Pages（如 `gh-pages` 分支或独立部署仓库） |
+| GitHub Pages | 仓库已配置自动部署，也可手动把 `app/` 目录内容发布到 `gh-pages` 分支 |
 | Cloudflare Pages | 构建目录填 `app`，无构建命令 |
 | Vercel | 输出目录填 `app`，无构建命令 |
 | 任意静态服务器 | 将 `app/` 整个目录上传，开启 HTTPS |

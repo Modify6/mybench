@@ -6,7 +6,11 @@
 
 ## [Unreleased]
 
-暂无待发布变更。
+### Added
+- 新增 `.github/workflows/deploy-pages.yml`：推送到 `main` 或手动触发时，
+  使用 `actions/configure-pages@v6`、`actions/upload-pages-artifact@v5` 与
+  `actions/deploy-pages@v5` 把 `app/` 发布到 GitHub Pages；README 的在线体验
+  入口与部署说明、`.github/README.md` 同步更新。
 
 ## [1.36.4] - 2026-12-21
 
