@@ -866,7 +866,7 @@ if (typeof globalThis.window === 'undefined') {
 {
   const dev = await load('js/data/dev.js');
 
-  ok('开发：工具数量为 8', dev.DEV_TOOLS.length === 8, `实际 ${dev.DEV_TOOLS.length}`);
+  ok('开发：工具数量为 9', dev.DEV_TOOLS.length === 9, `实际 ${dev.DEV_TOOLS.length}`);
   ok('开发：工具 id 唯一', new Set(dev.DEV_TOOLS.map((t) => t.id)).size === dev.DEV_TOOLS.length);
   ok('开发：0x 前缀自动识别', dev.parseInteger('0xff', 0) === 255n);
   ok('开发：负二进制解析', dev.parseInteger('-0b1010', 0) === -10n);
@@ -914,6 +914,35 @@ if (typeof globalThis.window === 'undefined') {
   ok('正则：命中数量', re.ok && re.matches.length === 2);
   ok('正则：非法模式返回错误', dev.runRegex('(', '', 'x').ok === false);
   ok('UUID：v4 格式', /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(dev.uuidV4()));
+
+  const b64u = (obj) => Buffer.from(JSON.stringify(obj)).toString('base64url');
+  const jwtHeader = b64u({ alg: 'HS256', typ: 'JWT' });
+  const jwtPayload = b64u({ sub: 'u1', name: '中文', iat: 1700000000, exp: 1700003600 });
+  const decoded = dev.decodeJwt(`${jwtHeader}.${jwtPayload}.sig`, 1700000000 * 1000);
+  ok(
+    'JWT：解出 Header / Payload',
+    decoded.alg === 'HS256' && decoded.typ === 'JWT' && decoded.payload.name === '中文' && decoded.signature === 'sig',
+  );
+  ok('JWT：未过期判定与剩余秒数', decoded.expired === false && decoded.secondsLeft === 3600);
+  ok('JWT：过期判定', dev.decodeJwt(`${jwtHeader}.${jwtPayload}.sig`, 1700003600 * 1000).expired === true);
+  ok('JWT：nbf 未生效判定', dev.decodeJwt(`${jwtHeader}.${b64u({ nbf: 1700000100 })}.`, 1700000000 * 1000).notYetValid === true);
+  ok('JWT：容忍 Bearer 前缀与空签名', dev.decodeJwt(`Bearer ${jwtHeader}.${jwtPayload}.`, 1700000000 * 1000).payload.sub === 'u1');
+  ok('JWT：非法段数报错', (() => {
+    try {
+      dev.decodeJwt('abc.def', 0);
+      return false;
+    } catch {
+      return true;
+    }
+  })());
+  ok('JWT：非 JSON 载荷报错', (() => {
+    try {
+      dev.decodeJwt(`${jwtHeader}.${Buffer.from('not-json').toString('base64url')}.sig`, 0);
+      return false;
+    } catch {
+      return true;
+    }
+  })());
 }
 
 /* ---------------- 表达式 ---------------- */

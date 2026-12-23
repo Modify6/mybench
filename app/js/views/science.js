@@ -646,11 +646,11 @@ function dimCard() {
 
 function devCard() {
   return card(
-    { title: '开发工具', note: '离线 · 8 件', delay: 0, glow: true },
+    { title: '开发工具', note: '离线 · 9 件', delay: 0, glow: true },
     h(
       'p',
       { class: 'small' },
-      '进制、JSON、编码、哈希、正则、时间戳、UUID 与命名转换。全部在本机完成，输入不会离开设备。',
+      '进制、JSON、编码、哈希、正则、时间戳、JWT、UUID 与命名转换。全部在本机完成，输入不会离开设备。',
     ),
     h(
       'div',

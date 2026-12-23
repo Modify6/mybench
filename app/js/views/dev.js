@@ -17,6 +17,7 @@ import {
   textStats,
   parseTimestamp,
   timestampInfo,
+  decodeJwt,
   runRegex,
   uuidV4,
 } from '../data/dev.js';
@@ -646,6 +647,96 @@ function timeTool() {
   );
 }
 
+/* ---------------- JWT ---------------- */
+
+const JWT_SAMPLE =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJteWJlbmNoLWRlbW8iLCJuYW1lIjoiTXlCZW5jaCDnlKjmiLciLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTg5MzQ1NjAwMH0.K7gL0x2mQzX9vTn4bYc1rA5sD8fE3hJ6kM0pW2qR4tU';
+
+function fmtJwtTime(ms) {
+  if (ms == null || !Number.isFinite(ms)) return '—';
+  const d = new Date(ms);
+  if (Number.isNaN(d.getTime())) return '—';
+  return `${d.toLocaleString('zh-CN', { hour12: false })} · ${d.toISOString()}`;
+}
+
+function jwtTool() {
+  const input = textarea(JWT_SAMPLE, 4, '粘贴 JWT（header.payload.signature）…');
+  const headerPre = h('pre', { class: 'dev-pre', tabindex: '0' });
+  const payloadPre = h('pre', { class: 'dev-pre', tabindex: '0' });
+  const meta = h('div', { class: 'dev-grid mt-12' });
+  const stats = h('div', { class: 'metrics mt-12' });
+  const err = errorLine();
+  let headerText = '';
+  let payloadText = '';
+  let signature = '';
+
+  const run = () => {
+    try {
+      const res = decodeJwt(input.value);
+      headerText = JSON.stringify(res.header, null, 2);
+      payloadText = JSON.stringify(res.payload, null, 2);
+      signature = res.signature;
+      headerPre.textContent = headerText;
+      payloadPre.textContent = payloadText;
+      const status =
+        res.expMs == null ? '无 exp' : res.expired ? '已过期' : res.notYetValid ? '尚未生效' : '未过期';
+      meta.replaceChildren(
+        valueRow('alg', res.alg || '(未声明)', false),
+        valueRow('typ', res.typ || '(未声明)', false),
+        valueRow('签名', signature || '(空，alg=none)', signature.length > 0),
+        valueRow('iat', fmtJwtTime(res.iatMs), false),
+        valueRow('nbf', fmtJwtTime(res.nbfMs), false),
+        valueRow('exp', fmtJwtTime(res.expMs), false),
+      );
+      stats.replaceChildren(
+        metric('状态', status, ''),
+        metric(
+          '剩余',
+          res.secondsLeft == null ? '—' : res.secondsLeft > 0 ? `${Math.floor(res.secondsLeft / 86400)} 天` : '已过期',
+          '',
+        ),
+        metric('载荷键', String(Object.keys(res.payload).length), '个'),
+      );
+      if (res.expired) {
+        err.textContent = '该令牌的 exp 已过期（仅按时间字段判断，未验证签名）';
+        err.style.color = '#ffc46b';
+      } else if (res.notYetValid) {
+        err.textContent = '该令牌的 nbf 晚于当前时间，尚未进入有效窗口';
+        err.style.color = '#ffc46b';
+      } else {
+        err.textContent = '';
+        err.style.color = '';
+      }
+    } catch (e) {
+      headerText = '';
+      payloadText = '';
+      signature = '';
+      headerPre.textContent = '';
+      payloadPre.textContent = '';
+      meta.replaceChildren();
+      stats.replaceChildren();
+      err.textContent = e.message || 'JWT 解析失败';
+      err.style.color = '#ff9a9a';
+    }
+  };
+
+  input.addEventListener('input', run);
+  run();
+
+  return card(
+    { title: 'JWT 解析', badge: '仅解码 · 不验签', glow: true },
+    input,
+    h('div', { class: 'dev-result-hd' }, h('span', { class: 'quick-cap', text: 'Header' }), copyBtn(() => headerText)),
+    headerPre,
+    h('div', { class: 'dev-result-hd mt-12' }, h('span', { class: 'quick-cap', text: 'Payload' }), copyBtn(() => payloadText)),
+    payloadPre,
+    meta,
+    stats,
+    err,
+    h('p', { class: 'small mt-12' }, 'JWT 只是 Base64URL 编码的 JSON，不是加密；本工具在浏览器内解码并检查 exp / nbf / iat，方便调试。它不验证签名，不能据此信任令牌内容；需要验签时请用服务端或专门的库，也尽量不要把生产令牌粘贴到不可信页面。'),
+  );
+}
+
 /* ---------------- UUID ---------------- */
 
 function uuidTool() {
@@ -774,6 +865,7 @@ const RENDER = {
   hash: hashTool,
   regex: regexTool,
   time: timeTool,
+  jwt: jwtTool,
   uuid: uuidTool,
   text: textTool,
 };
@@ -837,7 +929,7 @@ export function render(root, params = {}) {
     pageHead({
       kicker: 'Dev · 开发工具',
       title: '少切一次<em>浏览器标签</em>',
-      desc: '8 个离线开发者工具：进制与位运算、JSON、Base64 / URL、SHA 哈希、正则、时间戳、UUID、命名转换。输入只在本机处理。',
+      desc: '9 个离线开发者工具：进制与位运算、JSON、Base64 / URL、SHA 哈希、正则、时间戳、JWT、UUID、命名转换。输入只在本机处理。',
     }),
     chips,
     host,

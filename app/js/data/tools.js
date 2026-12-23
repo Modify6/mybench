@@ -64,7 +64,7 @@ export const TOOLS = [
     group: 'compute',
     name: '开发工具',
     short: '开发',
-    desc: '进制、JSON、编码、哈希、正则等 8 件',
+    desc: '进制、JSON、编码、哈希、正则等 9 件',
     icon: 'dev',
     route: 'dev',
     params: {},

@@ -7,6 +7,9 @@
 ## [Unreleased]
 
 ### Added
+- 开发工具新增 **JWT 解析**（第 9 件）：在本地解码 Header / Payload 并格式化显示，
+  检查 `exp` / `nbf` / `iat` 与过期状态，支持 `Bearer` 前缀与空签名；不验证签名，
+  不发起网络请求。开发工具文案、搜索、文档与自检同步更新。
 - 新增 `.github/workflows/deploy-pages.yml`：推送到 `main` 或手动触发时，
   使用 `actions/configure-pages@v6`、`actions/upload-pages-artifact@v5` 与
   `actions/deploy-pages@v5` 把 `app/` 发布到 GitHub Pages；README 的在线体验

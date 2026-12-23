@@ -48,6 +48,13 @@ export const DEV_TOOLS = [
     search: 'timestamp unix date epoch 时间戳 时间 日期',
   },
   {
+    id: 'jwt',
+    name: 'JWT 解析',
+    emoji: '🪪',
+    desc: '解出 Header / Payload，检查 exp / nbf 时间',
+    search: 'jwt json web token jws bearer header payload signature 令牌 解析 解码 过期',
+  },
+  {
     id: 'uuid',
     name: 'UUID',
     emoji: '🆔',
@@ -292,6 +299,71 @@ export function timestampInfo(ms) {
     seconds: Math.floor(ms / 1000),
     iso: d.toISOString(),
     utc: d.toUTCString(),
+  };
+}
+
+/* ---------------- JWT ---------------- */
+
+function base64UrlDecode(part) {
+  const clean = String(part).replace(/\s+/g, '');
+  if (!clean || /[^A-Za-z0-9+/=_-]/.test(clean)) throw new Error('不是合法的 Base64URL 片段');
+  const normalized = clean.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4);
+  let bin;
+  try {
+    bin = atob(padded);
+  } catch {
+    throw new Error('不是合法的 Base64URL 片段');
+  }
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+}
+
+function jwtPart(part, name) {
+  let value;
+  try {
+    value = JSON.parse(base64UrlDecode(part));
+  } catch (e) {
+    throw new Error(`${name} 解析失败：${e.message || '不是合法的 JSON'}`);
+  }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(`${name} 应为 JSON 对象`);
+  return value;
+}
+
+/**
+ * 解码 JWT（仅 Base64URL 解码与 JSON 解析，不验证签名）。
+ * @param {string} token
+ * @param {number} [now] 当前时间（毫秒），便于自检固定时间
+ */
+export function decodeJwt(token, now = Date.now()) {
+  const raw = String(token).trim().replace(/^Bearer\s+/i, '');
+  if (!raw) throw new Error('请粘贴 JWT');
+  const parts = raw.split('.');
+  if (parts.length !== 3) throw new Error('JWT 应包含 header.payload.signature 三段');
+  if (!parts[0] || !parts[1]) throw new Error('JWT 缺少 Header 或 Payload');
+  if (!/^[A-Za-z0-9_-]*=*$/.test(parts[2])) throw new Error('签名段包含非法字符');
+  const header = jwtPart(parts[0], 'Header');
+  const payload = jwtPart(parts[1], 'Payload');
+  const toMs = (v) => {
+    if (typeof v !== 'number' || !Number.isFinite(v)) return null;
+    const ms = v * 1000;
+    return Number.isFinite(ms) && Math.abs(ms) <= 8.64e15 ? ms : null;
+  };
+  const expMs = toMs(payload.exp);
+  const iatMs = toMs(payload.iat);
+  const nbfMs = toMs(payload.nbf);
+  return {
+    header,
+    payload,
+    signature: parts[2],
+    alg: typeof header.alg === 'string' ? header.alg : '',
+    typ: typeof header.typ === 'string' ? header.typ : '',
+    expMs,
+    iatMs,
+    nbfMs,
+    expired: expMs != null && expMs <= now,
+    notYetValid: nbfMs != null && nbfMs > now,
+    secondsLeft: expMs != null ? Math.floor((expMs - now) / 1000) : null,
   };
 }
 
