@@ -259,6 +259,24 @@ export async function copyText(text) {
   }
 }
 
+/** 触发浏览器下载文本文件（Blob URL，完成后回收） */
+export function downloadText(text, filename, mime = 'text/plain;charset=utf-8') {
+  try {
+    const url = URL.createObjectURL(new Blob([text], { type: mime }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.style.display = 'none';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** 分享文本：优先系统分享面板，不可用时退回复制 */
 export async function shareText({ title = 'MyBench', text }) {
   try {

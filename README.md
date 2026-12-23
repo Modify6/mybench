@@ -60,7 +60,7 @@
 - **移动优先**：深空玻璃视觉、光谱渐变、底部导航，可作为 PWA 安装，也有 Capacitor Android 壳
 - **数据自己做主**：汇率快照支持导入自己的 CSV / JSON；仅保存在本机浏览器
 - **工具箱式入口**：全局搜索一次找到货币、单位、公式与工具；结果可复制或调用系统分享
-- **工程化克制**：396 项自检、语法与文档门禁、Playwright 浏览器冒烟、GitHub Actions 三任务 CI
+- **工程化克制**：401 项自检、语法与文档门禁、Playwright 浏览器冒烟、GitHub Actions 三任务 CI
 
 ---
 
@@ -72,7 +72,7 @@
 - **科学**：逐像素函数绘图（自动断线渐近线）、12 个公式代入、7 个基本量量纲分析
 - **开发九件套**：进制与位运算、JSON 格式化与校验、Base64 / URL 编解码、SHA 哈希、正则测试、时间戳、JWT 解析、UUID、命名转换
 - **折扣**：成交价、满减封顶、临界价、券后价反推与换券方案对比，批量规则解析
-- **贷款**：等额本息 / 等额本金逐期明细、目标月供反推、提前还款、组合贷、存款复利与目标反推
+- **贷款**：等额本息 / 等额本金逐期明细、目标月供反推、提前还款、组合贷、存款复利与目标反推、还款计划 CSV 导出
 - **日期**：自然日 / 工作日差、年月日拆分、日期加减、年龄与下一个生日、生肖干支年份、出差天数与补贴估算
 - **坐标**：大地坐标 ↔ ECEF ↔ 东北天、WGS84 等五种椭球、度分秒解析、三维示意与离线 SVG 回退、坐标小课堂
 - **投资账本**：基金 / 股票交易账本、移动加权成本、已实现 / 未实现盈亏、XIRR、定投复利、再平衡建议、CSV 导入导出
@@ -94,7 +94,7 @@
 | 科学 | `#/science` | 函数绘图、公式代入、量纲分析 | [docs/tools/science.md](docs/tools/science.md) |
 | 开发工具 | `#/dev` | 进制 / JSON / 编码 / 哈希 / 正则 / 时间戳 / JWT / UUID / 命名 | [docs/tools/dev.md](docs/tools/dev.md) |
 | 折扣 | `#/life?tool=discount` | 成交价、封顶、临界价、券后反推与方案对比 | [docs/tools/discount.md](docs/tools/discount.md) |
-| 贷款 | `#/life?tool=loan` | 等额本息 / 本金、提前还款、组合贷、存款复利 | [docs/tools/loan.md](docs/tools/loan.md) |
+| 贷款 | `#/life?tool=loan` | 等额本息 / 本金、提前还款、组合贷、存款复利、计划导出 | [docs/tools/loan.md](docs/tools/loan.md) |
 | 日期 | `#/life?tool=dates` | 日期间隔、加减、年龄生日、生肖与出差补贴 | [docs/tools/dates.md](docs/tools/dates.md) |
 | 坐标 | `#/life?tool=coords` | LLA / ECEF / ENU、五种椭球与三维示意 | [docs/tools/coords.md](docs/tools/coords.md) |
 | 投资账本 | `#/invest` | 交易账本、XIRR、定投复利与再平衡 | [docs/tools/invest.md](docs/tools/invest.md) |
@@ -386,7 +386,7 @@ npm.cmd run verify
 | 版本一致性 | `version:check` | `package.json` 版本与 `app/sw.js`、`app/js/version.js`、Android Gradle 一致 |
 | 语法 | `check:syntax` | 对 `app/js`、`tools`、`tests`、`app/sw.js` 执行 `node --check`，并解析全部 JSON / Manifest |
 | 文档 | `check:docs` | Markdown 相对链接目标存在，无本机绝对路径与残留规范占位符 |
-| 自检 | `check` | 396 项自检，覆盖交叉汇率一致性、单位往返与温度定点、开发工具算法、表达式优先级、全局搜索索引覆盖、投资账本与 CSV 往返、快照历史、手续费互逆、坐标往返、日期边界、PWA 清单与缓存覆盖等 |
+| 自检 | `check` | 401 项自检，覆盖交叉汇率一致性、单位往返与温度定点、开发工具算法、表达式优先级、全局搜索索引覆盖、投资账本与 CSV 往返、快照历史、手续费互逆、坐标往返、日期边界、PWA 清单与缓存覆盖等 |
 
 自检末尾会比对 `README.md` 标注的自检项数与实测通过数，不一致时门禁失败。
 
@@ -551,7 +551,7 @@ XIRR and rebalancing. Every result shows its formula, factors and assumptions.
   run `start.bat` / `npm start` locally.
 - **Fully local**: no network requests at runtime, no accounts, no telemetry;
   user data stays in `localStorage` under the `mybench:` prefix.
-- **Quality gates**: `npm run verify` (version, syntax, docs, 396 self-checks),
+- **Quality gates**: `npm run verify` (version, syntax, docs, 401 self-checks),
   `npm run test:smoke` (Playwright headless Chromium), and GitHub Actions jobs
   for verify, smoke and a Linux debug APK build.
 - **Android**: `npm run android:apk` produces a signed release APK under

@@ -4445,10 +4445,14 @@ details.disclose > *:not(summary) {
 }
 
 .loan-sched-hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 10px;
 }
 
 .loan-sched-hd .seg {
+  flex: 1;
   max-width: 210px;
 }
 

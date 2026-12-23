@@ -2,7 +2,7 @@
  * views/loan.js — 贷款 / 月供 / 利息 / 反推可贷额度
  * ============================================================ */
 
-import { h, s, fmt, fixed, store, haptic } from '../util.js';
+import { h, s, fmt, fixed, store, haptic, downloadText, toast } from '../util.js';
 import { parseNumeric } from '../expr.js';
 import { pageHead, card, defList, resultActions } from '../ui/kit.js';
 import {
@@ -12,6 +12,7 @@ import {
   reverseLoan,
   rateScenarios,
   yearlySchedule,
+  scheduleCsv,
   cumulativeInterest,
   prepayLoan,
   prepayTiming,
@@ -784,7 +785,18 @@ export function render(root, params = {}) {
     },
     '还款计划粒度',
   );
-  const schedSegBox = h('div', { class: 'loan-sched-hd' }, schedSeg);
+  const schedSegBox = h(
+    'div',
+    { class: 'loan-sched-hd' },
+    schedSeg,
+    h('button', {
+      class: 'btn sm ghost',
+      type: 'button',
+      text: '导出 CSV',
+      title: '导出当前粒度的完整还款计划',
+      onclick: () => exportSchedule(),
+    }),
+  );
   const scheduleCard = card(
     { title: '还款计划', note: '逐期可核对', delay: 2 },
     schedSegBox,
@@ -885,6 +897,18 @@ export function render(root, params = {}) {
         method: state.method,
       }),
     };
+  }
+
+  function exportSchedule() {
+    const result = current();
+    const csv = scheduleCsv(result.summary, state.scheduleMode);
+    const date = new Date().toISOString().slice(0, 10);
+    if (downloadText(`\uFEFF${csv}`, `mybench-loan-schedule-${date}.csv`, 'text/csv;charset=utf-8')) {
+      toast('已导出还款计划 CSV', 2200);
+      haptic(4);
+    } else {
+      toast('当前浏览器不支持下载', 2600);
+    }
   }
 
   function drawHero(result) {

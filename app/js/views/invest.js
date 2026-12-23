@@ -4,7 +4,7 @@
  * 行情不联网：现价由用户手动更新，交易从本机录入或 CSV 导入。
  * ============================================================ */
 
-import { h, s, store, haptic, toast, fixed } from '../util.js';
+import { h, s, store, haptic, toast, fixed, downloadText } from '../util.js';
 import { parseNumeric } from '../expr.js';
 import { pageHead, card, notice } from '../ui/kit.js';
 import {
@@ -409,20 +409,6 @@ function txCard(ledger, commit) {
 
 /* ---------------- CSV 与清空 ---------------- */
 
-function downloadText(text, filename, mime = 'text/csv;charset=utf-8') {
-  try {
-    const url = URL.createObjectURL(new Blob([text], { type: mime }));
-    const a = h('a', { href: url, download: filename });
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function dataCard(ledger, commit) {
   const file = h('input', {
     type: 'file',
@@ -466,7 +452,7 @@ function dataCard(ledger, commit) {
       `${todayISO()},buy,fund,000001,示例基金,1000,1.2345,1.23,0,首次买入`,
       `${todayISO()},dividend,fund,000001,示例基金,0,0,0,30,现金分红`,
     ].join('\n');
-    if (downloadText(`\uFEFF${sample}`, 'mybench-invest-template.csv')) {
+    if (downloadText(`\uFEFF${sample}`, 'mybench-invest-template.csv', 'text/csv;charset=utf-8')) {
       toast('模板已生成，填好后从「导入 CSV」选回', 3000);
     } else {
       toast('当前浏览器不支持下载', 2600);
@@ -479,7 +465,7 @@ function dataCard(ledger, commit) {
       return;
     }
     const csv = transactionsToCsv(ledger.transactions);
-    if (downloadText(`\uFEFF${csv}`, `mybench-invest-${todayISO()}.csv`)) {
+    if (downloadText(`\uFEFF${csv}`, `mybench-invest-${todayISO()}.csv`, 'text/csv;charset=utf-8')) {
       toast('已导出交易 CSV', 2200);
     } else {
       toast('当前浏览器不支持下载', 2600);

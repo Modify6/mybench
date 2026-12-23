@@ -412,6 +412,7 @@ if (typeof globalThis.window === 'undefined') {
     equalPaymentSchedule,
     equalPrincipalSchedule,
     yearlySchedule,
+    scheduleCsv,
     cumulativeInterest,
     prepayLoan,
     prepayTiming,
@@ -475,6 +476,14 @@ if (typeof globalThis.window === 'undefined') {
   const ci = cumulativeInterest(ep.schedule);
   ok('贷款：累计利息逐年递增', ci.length === 30 && ci.every((r, idx) => idx === 0 || r.cumulative > ci[idx - 1].cumulative));
   ok('贷款：累计利息终值等于总利息', near(ci.at(-1).cumulative, ep.totalInterest, 1e-9));
+
+  const csvYear = scheduleCsv(ep, 'year').split('\r\n');
+  ok('贷款 CSV：按年表头与行数', csvYear[0] === '年份,还款,本金,利息,年末剩余本金' && csvYear.length === 31);
+  ok('贷款 CSV：按年首行与汇总一致', csvYear[1].startsWith('第 1 年,') && csvYear[1].includes(ys[0].payment.toFixed(2)));
+  const csvMonth = scheduleCsv(ep, 'month').split('\r\n');
+  ok('贷款 CSV：按月表头与行数', csvMonth[0] === '期数,月供,本金,利息,剩余本金' && csvMonth.length === 361);
+  ok('贷款 CSV：按月末行余额归零', csvMonth.at(-1).endsWith(',0.00'));
+  ok('贷款 CSV：空计划仅保留表头', scheduleCsv({}, 'year') === '年份,还款,本金,利息,年末剩余本金');
 
   const ppShort = prepayLoan({
     principal: P,

@@ -483,6 +483,38 @@ export function yearlySchedule(schedule) {
   return years;
 }
 
+/** CSV 单元格转义：包含逗号、引号或换行时加引号 */
+function csvCell(value) {
+  const s = String(value ?? '');
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/**
+ * 还款计划导出为 CSV（不含 BOM，调用方自行添加）。
+ * @param {{schedule: Array}} summary 贷款结果
+ * @param {'year'|'month'} mode 汇总粒度
+ */
+export function scheduleCsv(summary, mode = 'year') {
+  const schedule = Array.isArray(summary?.schedule) ? summary.schedule : [];
+  const money = (v) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? n.toFixed(2) : '0.00';
+  };
+  const rows = [];
+  if (mode === 'month') {
+    rows.push(['期数', '月供', '本金', '利息', '剩余本金']);
+    for (const r of schedule) {
+      rows.push([r.period, money(r.payment), money(r.principal), money(r.interest), money(r.balance)]);
+    }
+  } else {
+    rows.push(['年份', '还款', '本金', '利息', '年末剩余本金']);
+    for (const y of yearlySchedule(schedule)) {
+      rows.push([`第 ${y.year} 年`, money(y.payment), money(y.principal), money(y.interest), money(y.balance)]);
+    }
+  }
+  return rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
+}
+
 /** 把月供/总额等换算成「万」用于大额展示 */
 export function inWan(value) {
   const n = Number(value);

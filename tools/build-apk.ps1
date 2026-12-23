@@ -58,7 +58,7 @@ try {
   & node tools\sync-version.mjs
   if ($LASTEXITCODE -ne 0) { throw 'version sync failed' }
 
-  # 出包前先过质量门禁（版本 / 语法 / 文档 / 396 项自检）
+  # 出包前先过质量门禁（版本 / 语法 / 文档 / 401 项自检）
   Write-Host 'Running quality gate: npm run verify'
   & npm.cmd run verify
   if ($LASTEXITCODE -ne 0) { throw 'npm run verify failed' }
